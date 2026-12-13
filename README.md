@@ -59,7 +59,7 @@ Security data is collected by background jobs and never while a visitor waits:
 **Backend:** .NET 10, ASP.NET Core, Entity Framework Core with PostgreSQL 18, Hangfire, SignalR,
 Redis, Polly, AngleSharp, QuestPDF.
 
-**Frontend:** Angular 21 (standalone components, signals, zoneless) with `@angular/ssr`, Tailwind CSS,
+**Frontend:** Angular 22 (standalone components, signals, zoneless) with `@angular/ssr`, Tailwind CSS,
 Lucide icons.
 
 **Operations:** Docker Compose on one host, images built and scanned in GitHub Actions and pulled from
