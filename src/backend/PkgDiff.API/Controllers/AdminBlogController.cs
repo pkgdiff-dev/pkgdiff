@@ -74,6 +74,8 @@ public class AdminBlogController : ControllerBase
 
         var wasPublished = blog.IsPublished;
         blog.IsPublished = !blog.IsPublished;
+        // An admin decision replaces the automatic one, in either direction
+        blog.AutoPublishAt = null;
         if (blog.IsPublished && blog.PublishedAt == null)
         {
             blog.PublishedAt = DateTime.UtcNow;
@@ -95,6 +97,23 @@ public class AdminBlogController : ControllerBase
         }
 
         return Ok(new { isPublished = blog.IsPublished, socialPostQueued });
+    }
+
+    [HttpDelete("{id}/auto-publish")]
+    [Authorize(Policy = PkgDiff.Shared.Constants.Permissions.Blog.Manage)]
+    public async Task<IActionResult> CancelAutoPublish(int id)
+    {
+        var blog = await _unitOfWork.BlogPosts.GetByIdAsync(id);
+        if (blog == null) return NotFound();
+
+        if (blog.AutoPublishAt != null)
+        {
+            blog.AutoPublishAt = null;
+            await _unitOfWork.BlogPosts.UpdateAsync(blog);
+            await _unitOfWork.SaveChangesAsync();
+        }
+
+        return Ok(new { autoPublishAt = (DateTime?)null });
     }
 
     [HttpPut("{id}")]

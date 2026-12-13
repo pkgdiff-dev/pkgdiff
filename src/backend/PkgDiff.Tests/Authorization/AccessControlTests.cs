@@ -12,6 +12,7 @@ public class AccessControlTests
         { "GET", "/api/admin/blog" },
         { "POST", "/api/admin/blog/trigger" },
         { "PUT", "/api/admin/blog/1/toggle-publish" },
+        { "DELETE", "/api/admin/blog/1/auto-publish" },
         { "PUT", "/api/admin/blog/1" },
         { "DELETE", "/api/admin/blog/1" }
     };
@@ -69,9 +70,11 @@ public class AccessControlTests
     {
         var list = await SendAsync("GET", "/api/admin/blog", "", Permissions.Blog.View);
         var publish = await SendAsync("PUT", "/api/admin/blog/1/toggle-publish", "", Permissions.Blog.View);
+        var cancelAutoPublish = await SendAsync("DELETE", "/api/admin/blog/1/auto-publish", "", Permissions.Blog.View);
 
         AssertAuthorized(list);
         Assert.Equal(HttpStatusCode.Forbidden, publish);
+        Assert.Equal(HttpStatusCode.Forbidden, cancelAutoPublish);
     }
 
     [Fact]

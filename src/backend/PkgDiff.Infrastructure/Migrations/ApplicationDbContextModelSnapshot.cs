@@ -17,7 +17,7 @@ namespace PkgDiff.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -287,6 +287,9 @@ namespace PkgDiff.Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime?>("AutoPublishAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int?>("CachedReleaseNoteId")
                         .HasColumnType("integer");
 
@@ -334,6 +337,8 @@ namespace PkgDiff.Infrastructure.Migrations
                         .HasColumnType("character varying(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AutoPublishAt");
 
                     b.HasIndex("CachedReleaseNoteId")
                         .IsUnique();

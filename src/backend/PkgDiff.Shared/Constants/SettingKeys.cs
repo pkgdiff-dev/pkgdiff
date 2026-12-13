@@ -20,6 +20,8 @@ public static class SettingKeys
     public const string AutoPilotEnabled = "AutoPilot:Enabled";
     public const string AutoPilotLlmModel = "AutoPilot:LlmModel";
     public const string AutoPilotDailyFrequency = "AutoPilot.DailyFrequency";
+    public const string AutoPilotAutoPublishEnabled = "AutoPilot:AutoPublishEnabled";
+    public const string AutoPilotAutoPublishDelayHours = "AutoPilot:AutoPublishDelayHours";
 
     public const string SocialMediaAutoPostEnabled = "SocialMedia:AutoPostEnabled";
 
@@ -57,6 +59,8 @@ public static class SettingKeys
         new SettingDefinition(AutoPilotEnabled, "true", "Enable/disable AutoPilot blog generation job", TypeBool, CategoryAutoPilot, false),
         new SettingDefinition(AutoPilotLlmModel, "qwen2:0.5b", "Ollama model name used by AutoPilot for blog generation", TypeString, CategoryAutoPilot, false),
         new SettingDefinition(AutoPilotDailyFrequency, "3", "How many times per day the AutoPilot blog job runs (1, 2, 3, 4, 6, 8, 12 or 24)", TypeInt, CategoryAutoPilot, false),
+        new SettingDefinition(AutoPilotAutoPublishEnabled, "false", "Publish a new AutoPilot draft automatically after the review window unless an admin cancels it. Drafts with links or images always wait for an admin; auto-published posts are never shared to social media", TypeBool, CategoryAutoPilot, false),
+        new SettingDefinition(AutoPilotAutoPublishDelayHours, "24", "Review window in hours before an AutoPilot draft is auto-published (1-720); applies to drafts created after a change", TypeInt, CategoryAutoPilot, false),
 
         new SettingDefinition(SocialMediaAutoPostEnabled, "false", "Post to Twitter/LinkedIn when an admin publishes an AutoPilot blog post", TypeBool, CategorySocialMedia, false),
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { LucideAngularModule, Pencil, Trash2, Eye, EyeOff, Rocket, Save } from 'lucide-angular';
+import { LucideAngularModule, Pencil, Trash2, Eye, EyeOff, Rocket, Save, Clock, TimerOff } from 'lucide-angular';
 import { ApiService } from '../../../core/services/api';
 import { ToastService } from '../../../core/services/toast.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
@@ -23,6 +23,7 @@ interface BlogPost {
     createdAt: string;
     publishedAt: string | null;
     llmModelUsed: string;
+    autoPublishAt: string | null;
 }
 
 @Component({
@@ -43,6 +44,8 @@ export class AdminBlogsComponent {
     readonly EyeOffIcon = EyeOff;
     readonly RocketIcon = Rocket;
     readonly SaveIcon = Save;
+    readonly ClockIcon = Clock;
+    readonly TimerOffIcon = TimerOff;
 
     result = signal<PaginatedResult<BlogPost> | null>(null);
     loading = signal(true);
@@ -147,6 +150,14 @@ export class AdminBlogsComponent {
                 this.load();
             },
             error: () => this.toast.error('Failed to toggle publish state.')
+        });
+    }
+
+    async cancelAutoPublish(blog: BlogPost): Promise<void> {
+        if (!await this.confirmService.confirm('It stays a draft until you publish it.', `Cancel auto-publish for "${blog.title}"?`)) return;
+        this.api.delete(`admin/blog/${blog.id}/auto-publish`).subscribe({
+            next: () => { this.toast.success('Auto-publish cancelled.'); this.load(); },
+            error: () => this.toast.error('Failed to cancel auto-publish.')
         });
     }
 

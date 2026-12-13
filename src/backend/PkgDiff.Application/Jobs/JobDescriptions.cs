@@ -21,6 +21,7 @@ public static class JobDescriptions
         ["DatabaseCleanupJob.CleanupOldRequestLogsAsync"] = "Request log cleanup",
         ["IAutoPilotService.RunAutoPilotJobAsync"] = "AutoPilot blog generation",
         ["BlogSocialPostJob.ExecuteAsync"] = "Blog social post",
+        ["BlogAutoPublishJob.ExecuteAsync"] = "Blog auto-publish",
         ["IContributorService.BackfillFromExistingReleaseNotesAsync"] = "Contributor backfill"
     };
 
