@@ -74,7 +74,10 @@ for (const name of ['npm', 'docker']) {
   chmodSync(path.join(shimDir, name), 0o755);
 }
 
-function runCheckDeps({ env = {}, allowlist = readFixture('allowlist.json'), full = fixture('audit-dev-exceptions.json') } = {}) {
+// check-deps.sh runs the gate against the real date, so the fixture's review date must not lapse
+const fixtureAllowlist = () => ({ ...readFixture('allowlist.json'), reviewBy: '9999-12-31' });
+
+function runCheckDeps({ env = {}, allowlist = fixtureAllowlist(), full = fixture('audit-dev-exceptions.json') } = {}) {
   const childEnv = {};
   for (const [name, value] of Object.entries(process.env)) {
     if (!/^(node_env|npm_config_.*|trivy|backend_image|frontend_image|pkgdiff_root|check_deps_docker)$/i.test(name)) {
@@ -100,7 +103,7 @@ function runCheckDeps({ env = {}, allowlist = readFixture('allowlist.json'), ful
   return { status: result.status, output, lines: output.split('\n') };
 }
 
-const emptyAllowlist = () => ({ ...readFixture('allowlist.json'), exceptions: [] });
+const emptyAllowlist = () => ({ ...fixtureAllowlist(), exceptions: [] });
 
 test('the npm checks pass on the fixture tree and name the two accepted exceptions', { skip }, () => {
   const { output, lines } = runCheckDeps();
