@@ -15,6 +15,9 @@ public class BlogPost : BaseEntity
     public DateTime? PublishedAt { get; set; }
     public string LlmModelUsed { get; set; } = string.Empty;
 
+    // Set only for AutoPilot drafts created while auto-publish is on; cleared once an admin acts on the post
+    public DateTime? AutoPublishAt { get; set; }
+
     public int? CachedReleaseNoteId { get; set; }
     public CachedReleaseNote? CachedReleaseNote { get; set; }
 }

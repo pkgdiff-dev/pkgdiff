@@ -23,6 +23,7 @@ public class BlogPostConfiguration : IEntityTypeConfiguration<BlogPost>
         builder.HasIndex(b => b.CachedReleaseNoteId).IsUnique();
         builder.HasIndex(b => b.CreatedAt);
         builder.HasIndex(b => b.PublishedAt);
+        builder.HasIndex(b => b.AutoPublishAt);
 
         builder.HasOne(b => b.CachedReleaseNote)
                .WithMany()

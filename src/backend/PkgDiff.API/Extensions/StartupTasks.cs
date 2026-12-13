@@ -85,6 +85,12 @@ public static class StartupTasks
             job => job.RunAutoPilotJobAsync(),
             await ReadAutoPilotCronAsync(app));
 
+        // Does nothing while AutoPilot:AutoPublishEnabled is off
+        RecurringJob.AddOrUpdate<BlogAutoPublishJob>(
+            BlogAutoPublishJob.RecurringJobId,
+            job => job.ExecuteAsync(),
+            Cron.Hourly());
+
         // A no-op unless the release-note parser changed since the notes were stored
         BackgroundJob.Enqueue<ReleaseNoteReparseJob>(job => job.ExecuteAsync());
     }

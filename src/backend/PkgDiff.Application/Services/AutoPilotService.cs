@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using PkgDiff.Application.Interfaces;
 using PkgDiff.Domain.Entities;
 using PkgDiff.Domain.Interfaces;
+using PkgDiff.Shared.Constants;
 using System.Text.RegularExpressions;
 
 namespace PkgDiff.Application.Services;
@@ -100,17 +101,30 @@ public class AutoPilotService : IAutoPilotService
             }
 
             var post = BuildDraftPost(cleaned, targetPackage, latestReleaseNote, version, llmModel);
+            post.AutoPublishAt = await GetAutoPublishTimeAsync(post.CreatedAt);
 
             await _unitOfWork.BlogPosts.AddAsync(post);
             await _unitOfWork.SaveChangesAsync();
 
-            _logger.LogInformation("AutoPilot: Created draft blog post for {PackageId}: {Slug}", targetPackage.PackageId, post.Slug);
+            _logger.LogInformation("AutoPilot: Created draft blog post for {PackageId}: {Slug}, auto-publish at {AutoPublishAt}",
+                targetPackage.PackageId, post.Slug, post.AutoPublishAt?.ToString("O") ?? "never");
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "An error occurred during AutoPilot job execution.");
             throw;
         }
+    }
+
+    // Only drafts created while auto-publish is on are scheduled, so turning it on never publishes a backlog
+    private async Task<DateTime?> GetAutoPublishTimeAsync(DateTime createdAt)
+    {
+        var enabled = (await _unitOfWork.SystemSettings.FindAsync(s => s.Key == SettingKeys.AutoPilotAutoPublishEnabled)).FirstOrDefault();
+        if (!BlogAutoPublishPolicy.IsEnabled(enabled?.Value))
+            return null;
+
+        var delay = (await _unitOfWork.SystemSettings.FindAsync(s => s.Key == SettingKeys.AutoPilotAutoPublishDelayHours)).FirstOrDefault();
+        return createdAt + BlogAutoPublishPolicy.Delay(delay?.Value);
     }
 
     private async Task<(CachedPackage? Package, CachedReleaseNote? ReleaseNote)> SelectInterestingPackageAsync()

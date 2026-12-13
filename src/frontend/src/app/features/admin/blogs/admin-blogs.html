@@ -60,6 +60,12 @@
                       <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 font-medium">Published</span>
                     } @else {
                       <span class="text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 font-medium">Draft</span>
+                      @if (blog.autoPublishAt) {
+                        <div class="flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 mt-1" title="Published automatically unless you cancel it; posts with links or images stay drafts">
+                          <lucide-icon [img]="ClockIcon" [size]="12"></lucide-icon>
+                          Auto-publishes {{ formatDate(blog.autoPublishAt) }}
+                        </div>
+                      }
                     }
                   </td>
                   <td class="px-5 py-3 text-xs text-gray-500">{{ formatDate(blog.createdAt) }}</td>
@@ -75,6 +81,13 @@
                         [attr.aria-label]="blog.isPublished ? 'Unpublish' : 'Publish'">
                         <lucide-icon [img]="blog.isPublished ? EyeOffIcon : EyeIcon" [size]="14"></lucide-icon>
                       </button>
+                      @if (!blog.isPublished && blog.autoPublishAt) {
+                        <button type="button" *appHasPermission="'Permissions.Blog.Manage'" (click)="cancelAutoPublish(blog)"
+                          class="p-1.5 rounded-lg text-gray-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/10 transition-colors"
+                          title="Cancel auto-publish" aria-label="Cancel auto-publish">
+                          <lucide-icon [img]="TimerOffIcon" [size]="14"></lucide-icon>
+                        </button>
+                      }
                       <button type="button" *appHasPermission="'Permissions.Blog.Manage'" (click)="deleteBlog(blog)"
                         class="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors" title="Delete" aria-label="Delete">
                         <lucide-icon [img]="Trash2Icon" [size]="14"></lucide-icon>

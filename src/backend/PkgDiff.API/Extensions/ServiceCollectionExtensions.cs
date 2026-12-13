@@ -83,6 +83,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IAutoPilotService, AutoPilotService>();
         services.AddScoped<ISocialMediaService, SocialMediaService>();
         services.AddScoped<BlogSocialPostJob>();
+        services.AddScoped<BlogAutoPublishJob>();
 
         return services;
     }
