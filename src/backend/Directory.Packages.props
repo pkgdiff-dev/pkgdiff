@@ -8,7 +8,7 @@
   <!-- Direct references -->
   <ItemGroup>
     <!-- The production CPU has no AVX2: a new version must pass .github/scripts/questpdf-cpu-check.sh (emulate mode) before it is taken -->
-    <PackageVersion Include="AngleSharp" Version="1.10.5" />
+    <PackageVersion Include="AngleSharp" Version="1.11.0" />
     <PackageVersion Include="Hangfire.AspNetCore" Version="1.8.25" />
     <PackageVersion Include="Hangfire.Core" Version="1.8.25" />
     <PackageVersion Include="Hangfire.PostgreSql" Version="1.21.1" />
@@ -25,7 +25,7 @@
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Identity.Stores" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.1" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
     <PackageVersion Include="NuGet.Packaging" Version="8.0.0" />
     <PackageVersion Include="NuGet.Protocol" Version="8.0.0" />
@@ -34,11 +34,11 @@
     <PackageVersion Include="prometheus-net.AspNetCore" Version="8.2.1" />
     <PackageVersion Include="QuestPDF" Version="2026.9.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.3.1" />
-    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
     <PackageVersion Include="Tomlyn" Version="2.11.1" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
-    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.1" />
   </ItemGroup>
 
   <!-- Transitive pins: no project references these directly; CentralPackageTransitivePinningEnabled lifts them -->
@@ -47,8 +47,8 @@
          Infrastructure and Tests, and the API then fails to load it at runtime. Keep it on the Tools version -->
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
     <!-- JwtBearer brings 8.19.x; every Microsoft.IdentityModel.* package must match System.IdentityModel.Tokens.Jwt -->
-    <PackageVersion Include="Microsoft.IdentityModel.Protocols" Version="8.23.0" />
-    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.23.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Protocols" Version="8.25.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
     <!-- Hangfire.Core and NuGet.Packaging depend on it -->
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <!-- Infrastructure: DataProtection.EntityFrameworkCore -> DataProtection -> System.Security.Cryptography.Xml -->
