@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # One image, two services: "frontend" runs nginx and "ssr" runs the render server with Node.
-FROM nginx:1.30.6-alpine@sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5 AS final
+FROM nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 AS final
 
 # With a pinned base this layer stays cached forever; bump the date to pick up security fixes.
 ARG APK_UPGRADE_DATE=2026-10-04
